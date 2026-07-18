@@ -175,14 +175,21 @@ var colors = [
     accent: "#facc15",
   },
 ];
-
 var themeColorsGrid = document.getElementById("theme-colors-grid");
-
+var savedThemeIndex = localStorage.getItem("themeIndex");
+if (savedThemeIndex !== null) {
+  var theme = colors[savedThemeIndex];
+  document.documentElement.style.setProperty("--color-primary", theme.primary);
+  document.documentElement.style.setProperty(
+    "--color-secondary",
+    theme.secondary,
+  );
+  document.documentElement.style.setProperty("--color-accent", theme.accent);
+}
 for (var i = 0; i < colors.length; i++) {
+  var theme = colors[savedThemeIndex];
   var colorButton = document.createElement("button");
-
   colorButton.style.backgroundColor = colors[i].primary;
-
   colorButton.classList.add(
     "w-10",
     "h-10",
@@ -191,25 +198,20 @@ for (var i = 0; i < colors.length; i++) {
     "border-2",
     "border-white",
   );
-
   colorButton.dataset.index = i;
-
   colorButton.addEventListener("click", function () {
     var theme = colors[this.dataset.index];
-
     document.documentElement.style.setProperty(
       "--color-primary",
       theme.primary,
     );
-
     document.documentElement.style.setProperty(
       "--color-secondary",
       theme.secondary,
     );
-
     document.documentElement.style.setProperty("--color-accent", theme.accent);
+    localStorage.setItem("themeIndex", this.dataset.index);
   });
-
   themeColorsGrid.append(colorButton);
 }
 
@@ -264,3 +266,37 @@ for (var i = 0; i < fontOptions.length; i++) {
     localStorage.setItem("font", font);
   });
 }
+var resetButton = document.getElementById("reset-settings");
+resetButton.addEventListener("click", function () {
+  localStorage.removeItem("font");
+  localStorage.removeItem("themeIndex");
+  document.body.classList.remove(
+    "font-alexandria",
+    "font-tajawal",
+    "font-cairo",
+  );
+  for (var i = 0; i < fontOptions.length; i++) {
+    fontOptions[i].classList.remove(
+      "active",
+      "border-primary",
+      "bg-slate-50",
+      "dark:bg-slate-800",
+    );
+  }
+  for (var i = 0; i < fontOptions.length; i++) {
+    fontOptions[i].classList.add("dark:border-slate-700");
+  }
+  document.body.classList.add("font-cairo");
+  document.documentElement.style.setProperty(
+    "--color-primary",
+    colors[0].primary,
+  );
+  document.documentElement.style.setProperty(
+    "--color-secondary",
+    colors[0].secondary,
+  );
+  document.documentElement.style.setProperty(
+    "--color-accent",
+    colors[0].accent,
+  );
+});
