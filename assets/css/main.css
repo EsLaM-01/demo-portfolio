@@ -1,0 +1,40 @@
+/* :root {
+  --primary-color: #06b6d4;
+}
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.border-primary {
+  border-color: var(--primary-color) !important;
+}
+
+.ring-primary {
+  --tw-ring-color: var(--primary-color) !important;
+}
+
+.shadow-primary {
+  --tw-shadow-color: var(--primary-color) !important;
+}
+
+/* دعم التدرجات */
+/* .from-primary {
+  --tw-gradient-from: var(--primary-color) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.via-primary {
+  --tw-gradient-stops: var(--tw-gradient-from),
+    var(--primary-color) var(--tw-gradient-via-position),
+    var(--tw-gradient-to) !important;
+}
+
+.to-primary {
+  --tw-gradient-to: var(--primary-color) var(--tw-gradient-to-position) !important;
+/* } */ */ */
